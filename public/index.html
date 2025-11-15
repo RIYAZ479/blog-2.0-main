@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechBlog Platform - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="blog-style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="logo">TechBlog</a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li id="authLinks">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </li>
+          <li id="userLinks" style="display: none;">
+            <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="post.html"><i class="fas fa-pen-to-square"></i> Create Post</a>
+            <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Welcome to TechBlog Platform</h1>
+      <p>Discover insightful articles and share your knowledge with the community</p>
+      <div class="hero-cta">
+        <a class="btn-cta" href="register.html">Get Started — Create an account</a>
+        <a class="btn-ghost" href="about.html">Learn more</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-pen-fancy"></i>
+          <h3>Write & Share</h3>
+          <p>Create engaging blog posts and share your knowledge with our community</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-bar"></i>
+          <h3>Track Analytics</h3>
+          <p>Monitor your post performance and reader engagement</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-users"></i>
+          <h3>Grow Community</h3>
+          <p>Connect with like-minded tech enthusiasts and expand your network</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-rocket"></i>
+          <h3>Quick Start</h3>
+          <p>Easy-to-use platform with modern editor and formatting tools</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="posts-section">
+      <h2>Latest Posts</h2>
+      <div id="postsContainer" class="posts-grid">
+        <p class="loading">Loading posts...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 TechBlog Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    const postsContainer = document.getElementById('postsContainer');
+
+    async function loadPosts() {
+      try {
+        const response = await fetch('http://localhost:3000/api/posts');
+        const posts = await response.json();
+
+        if (posts.length === 0) {
+          postsContainer.innerHTML = '<p class="no-posts">No posts yet. Be the first to create one!</p>';
+          return;
+        }
+
+        postsContainer.innerHTML = posts.map(post => `
+          <article class="post-card">
+            <h3>${escapeHtml(post.title)}</h3>
+            <p class="post-meta">By ${escapeHtml(post.author)} | ${formatDate(post.createdAt)}</p>
+            <p class="post-excerpt">${escapeHtml(post.content.substring(0, 150))}${post.content.length > 150 ? '...' : ''}</p>
+          </article>
+        `).join('');
+      } catch (error) {
+        console.error('Error loading posts:', error);
+        postsContainer.innerHTML = '<p class="error">Failed to load posts. Please try again later.</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    // add simple fade-in animation to post cards after they are added to the DOM
+    function animatePostCards() {
+      const cards = document.querySelectorAll('.post-card');
+      cards.forEach((card, i) => {
+        card.style.animationDelay = (i * 80) + 'ms';
+        card.classList.add('fade-in-up');
+      });
+    }
+
+    loadPosts();
+  </script>
+</body>
+</html>

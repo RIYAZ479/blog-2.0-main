@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - TechBlog Platform</title>
+  <link rel="stylesheet" href="blog-style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="logo">TechBlog</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li id="authLinks">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </li>
+          <li id="userLinks" style="display: none;">
+            <a href="post.html">Create Post</a>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero hero-small">
+    <div class="container">
+      <h1>About TechBlog Platform</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about-section">
+      <div class="about-content">
+        <h2>Our Mission</h2>
+        <p>TechBlog Platform is a community-driven blogging platform dedicated to sharing knowledge, insights, and experiences in the world of technology.</p>
+
+        <h2>What We Offer</h2>
+        <ul>
+          <li>User-friendly interface for creating and reading blog posts</li>
+          <li>Secure authentication system to protect your content</li>
+          <li>A community of tech enthusiasts and professionals</li>
+          <li>Platform for sharing ideas and learning from others</li>
+        </ul>
+
+        <h2>Get Started</h2>
+        <p>Join our community today by registering an account. Start sharing your knowledge or discover new perspectives from fellow tech enthusiasts.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 TechBlog Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+</body>
+</html>

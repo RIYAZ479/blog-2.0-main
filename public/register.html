@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - TechBlog Platform</title>
+  <link rel="stylesheet" href="blog-style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="logo">TechBlog</a>
+        <ul class="nav-links"></ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="form-container">
+      <h2>Create an Account</h2>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required />
+        </div>
+
+        <div id="errorMessage" class="error-message" style="color:#b00020; margin:8px 0;"></div>
+        <div id="successMessage" class="success-message" style="color:green; margin:8px 0; display:none;"></div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Register</button>
+      </form>
+      <p class="form-footer">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 TechBlog Platform. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('token')) {
+      window.location.href = 'index.html';
+    }
+
+    const form = document.getElementById('registerForm');
+    const errorMessage = document.getElementById('errorMessage');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMessage.textContent = '';
+      successMessage.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Registering...';
+
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username || !email || !password) {
+        errorMessage.textContent = 'All fields are required.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register';
+        return;
+      }
+
+      if (password.length < 6) {
+        errorMessage.textContent = 'Password must be at least 6 characters long.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register';
+        return;
+      }
+
+      try {
+        const resp = await fetch('http://localhost:3000/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password })
+        });
+
+        const contentType = resp.headers.get('content-type') || '';
+        let data = {};
+        if (contentType.includes('application/json')) {
+          data = await resp.json();
+        } else {
+          data.message = await resp.text();
+        }
+
+        if (!resp.ok) {
+          errorMessage.textContent = data.message || `Server error (${resp.status})`;
+          console.error('Register failed:', resp.status, data);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Register';
+          return;
+        }
+
+        // success: expect { token, user } from server
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+          if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+          successMessage.textContent = 'Registration successful. Redirecting...';
+          successMessage.style.display = 'block';
+          setTimeout(() => (window.location.href = 'index.html'), 900);
+        } else {
+          errorMessage.textContent = data.message || 'Registration succeeded but no token returned.';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Register';
+        }
+      } catch (err) {
+        console.error('Network/register error:', err);
+        errorMessage.textContent = 'Could not connect to server. Is it running on http://localhost:3000 ?';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register';
+      }
+    });
+  </script>
+</body>
+</html>
