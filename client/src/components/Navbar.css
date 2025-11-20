@@ -1,13 +1,14 @@
 .navbar {
-  background: rgba(15, 12, 41, 0.8);
-  backdrop-filter: blur(10px);
+  background: rgba(15, 12, 41, 0.85);
+  backdrop-filter: blur(15px);
   color: white;
-  padding: 14px 0;
-  box-shadow: 0 8px 32px rgba(138, 43, 226, 0.2);
-  border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+  padding: 16px 0;
+  box-shadow: 0 10px 40px rgba(138, 43, 226, 0.25);
+  border-bottom: 1.5px solid rgba(138, 43, 226, 0.4);
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: all 0.3s ease;
 }
 
 .nav-content {

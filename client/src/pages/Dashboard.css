@@ -22,19 +22,38 @@
 }
 
 .dashboard-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(138, 43, 226, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(138, 43, 226, 0.15);
   text-align: center;
-  border: 1px solid rgba(138, 43, 226, 0.3);
-  transition: all 0.3s ease;
+  border: 1.5px solid rgba(138, 43, 226, 0.35);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+  transition: all 0.4s ease;
 }
 
 .dashboard-card:hover {
-  border-color: rgba(138, 43, 226, 0.6);
-  box-shadow: 0 15px 40px rgba(138, 43, 226, 0.2);
+  border-color: rgba(138, 43, 226, 0.7);
+  box-shadow: 0 20px 50px rgba(138, 43, 226, 0.25);
+  transform: translateY(-4px);
+}
+
+.dashboard-card:hover::before {
+  top: -25%;
+  right: -25%;
 }
 
 .stat-card i {
