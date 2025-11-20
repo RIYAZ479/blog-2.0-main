@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const connectDB = require('./config/db');
 
 // Ensure JWT_SECRET is set
 if (!process.env.JWT_SECRET) {
@@ -14,6 +15,9 @@ const postsRoutes = require('./routes/posts');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Connect to MongoDB
+connectDB();
 
 app.use(cors());
 app.use(express.json());

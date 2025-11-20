@@ -1,22 +1,8 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
-const fs = require('fs');
-const path = require('path');
-const bcrypt = require('bcrypt');
+const User = require('../models/User');
 
 const router = express.Router();
-const dbPath = path.join(__dirname, '../data/db.json');
-
-// Helper function to read database
-function readDB() {
-  const data = fs.readFileSync(dbPath, 'utf8');
-  return JSON.parse(data);
-}
-
-// Helper function to write database
-function writeDB(data) {
-  fs.writeFileSync(dbPath, JSON.stringify(data, null, 2));
-}
 
 // Register route
 router.post('/register', async (req, res) => {
@@ -30,35 +16,26 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: 'All fields are required' });
     }
 
-    console.log('Reading database...');
-    const db = readDB();
-    console.log('Database loaded, users count:', db.users.length);
-
-    const userExists = db.users.some(u => u.email === email || u.username === username);
+    // Check if user already exists
+    const userExists = await User.findOne({ $or: [{ email }, { username }] });
     if (userExists) {
       console.log('User already exists');
       return res.status(400).json({ message: 'User already exists' });
     }
 
-    console.log('Hashing password...');
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const newUser = {
-      id: Date.now(),
+    console.log('Creating new user...');
+    const newUser = new User({
       username,
       email,
-      password: hashedPassword,
-      createdAt: new Date().toISOString()
-    };
+      password
+    });
 
-    console.log('Adding user to database...');
-    db.users.push(newUser);
-    writeDB(db);
+    await newUser.save();
     console.log('User saved successfully');
 
     console.log('Creating JWT token...');
     const token = jwt.sign(
-      { id: newUser.id, email: newUser.email },
+      { id: newUser._id, email: newUser.email },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
@@ -67,7 +44,7 @@ router.post('/register', async (req, res) => {
     res.status(201).json({
       message: 'User registered successfully',
       token,
-      user: { id: newUser.id, username, email }
+      user: { id: newUser._id, username, email }
     });
   } catch (error) {
     console.error('REGISTRATION ERROR:', error.message);
@@ -88,20 +65,19 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    const db = readDB();
-    const user = db.users.find(u => u.email === email);
+    const user = await User.findOne({ email });
 
     if (!user) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    const validPassword = await bcrypt.compare(password, user.password);
+    const validPassword = await user.comparePassword(password);
     if (!validPassword) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
     const token = jwt.sign(
-      { id: user.id, email: user.email },
+      { id: user._id, email: user.email },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
@@ -109,7 +85,7 @@ router.post('/login', async (req, res) => {
     res.json({
       message: 'Login successful',
       token,
-      user: { id: user.id, username: user.username, email: user.email }
+      user: { id: user._id, username: user.username, email: user.email }
     });
   } catch (error) {
     console.error('Login error:', error);
