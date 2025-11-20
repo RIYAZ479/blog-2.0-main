@@ -7,6 +7,8 @@ function Home() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
+  const [likedPosts, setLikedPosts] = useState({});
+  const [commentText, setCommentText] = useState({});
 
   useEffect(() => {
     const userData = localStorage.getItem('user');
@@ -24,6 +26,55 @@ function Home() {
     } catch (error) {
       console.error('Error fetching posts:', error);
       setLoading(false);
+    }
+  };
+
+  const handleLike = async (postId) => {
+    if (!user) {
+      alert('Please login to like posts');
+      return;
+    }
+
+    try {
+      const response = await API.post(`/posts/${postId}/like`);
+      setLikedPosts({
+        ...likedPosts,
+        [postId]: response.data.liked
+      });
+      fetchPosts();
+    } catch (error) {
+      console.error('Error liking post:', error);
+    }
+  };
+
+  const handleComment = async (postId) => {
+    if (!user) {
+      alert('Please login to comment');
+      return;
+    }
+
+    const text = commentText[postId];
+    if (!text || text.trim().length === 0) {
+      alert('Please enter a comment');
+      return;
+    }
+
+    try {
+      await API.post(`/posts/${postId}/comment`, { text });
+      setCommentText({ ...commentText, [postId]: '' });
+      fetchPosts();
+    } catch (error) {
+      console.error('Error adding comment:', error);
+    }
+  };
+
+  const handleShare = async (postId) => {
+    try {
+      await API.post(`/posts/${postId}/share`);
+      alert('Post shared successfully!');
+      fetchPosts();
+    } catch (error) {
+      console.error('Error sharing post:', error);
     }
   };
 
@@ -59,10 +110,39 @@ function Home() {
                   <p className="post-excerpt">{post.content.substring(0, 150)}...</p>
                 </div>
                 <div className="post-footer">
-                  <div className="post-action">❤️ Like</div>
-                  <div className="post-action">💬 Comment</div>
-                  <div className="post-action">📤 Share</div>
+                  <div 
+                    className={`post-action ${likedPosts[post._id] ? 'liked' : ''}`}
+                    onClick={() => handleLike(post._id)}
+                  >
+                    ❤️ Like ({post.likes?.length || 0})
+                  </div>
+                  <div className="post-action">
+                    💬 Comment ({post.comments?.length || 0})
+                  </div>
+                  <div 
+                    className="post-action"
+                    onClick={() => handleShare(post._id)}
+                  >
+                    📤 Share ({post.shares || 0})
+                  </div>
                 </div>
+                {user && (
+                  <div className="post-comment-section">
+                    <input
+                      type="text"
+                      placeholder="Add a comment..."
+                      value={commentText[post._id] || ''}
+                      onChange={(e) => setCommentText({ ...commentText, [post._id]: e.target.value })}
+                      className="comment-input"
+                    />
+                    <button 
+                      onClick={() => handleComment(post._id)}
+                      className="comment-btn"
+                    >
+                      Post
+                    </button>
+                  </div>
+                )}
               </article>
             ))
           )}
