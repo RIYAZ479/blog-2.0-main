@@ -1,3 +1,10 @@
+/**
+ * EmailPreferences Component
+ * Created by: Venu
+ * Purpose: Manage user email preferences and needs
+ * Date: November 2025
+ */
+
 import React, { useState, useEffect } from 'react';
 import API from '../api/axios';
 import './EmailPreferences.css';

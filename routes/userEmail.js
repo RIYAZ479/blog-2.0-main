@@ -1,3 +1,10 @@
+/**
+ * User Email Routes
+ * Created by: Venu
+ * Purpose: Handle email preference management endpoints
+ * Date: November 2025
+ */
+
 const express = require('express');
 const UserEmail = require('../models/UserEmail');
 const User = require('../models/User');

@@ -1,3 +1,11 @@
+/**
+ * UserNeedsManager Component
+ * Created by: Venu
+ * Purpose: Manage user needs and support ticket management
+ * Date: November 2025
+ * Developer: Venu
+ */
+
 import React, { useState, useEffect } from 'react';
 import API from '../api/axios';
 import './UserNeedsManager.css';

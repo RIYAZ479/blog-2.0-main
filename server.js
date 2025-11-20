@@ -14,6 +14,7 @@ const authRoutes = require('./routes/auth');
 const postsRoutes = require('./routes/posts');
 const userEmailRoutes = require('./routes/userEmail');
 const userNeedsRoutes = require('./routes/userNeeds');
+const creditsRoutes = require('./routes/credits');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/posts', postsRoutes);
 app.use('/api/email', userEmailRoutes);
 app.use('/api/needs', userNeedsRoutes);
+app.use('/api/credits', creditsRoutes);
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

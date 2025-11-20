@@ -1,3 +1,10 @@
+/**
+ * User Needs Routes
+ * Created by: Venu
+ * Purpose: Handle user needs and support ticket management endpoints
+ * Date: November 2025
+ */
+
 const express = require('express');
 const UserNeeds = require('../models/UserNeeds');
 const User = require('../models/User');

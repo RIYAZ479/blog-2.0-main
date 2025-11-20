@@ -17,6 +17,7 @@ function Navbar({ isAuthenticated, user, onLogout }) {
           <Link to="/" className="logo">TechBlog</Link>
           <ul className="nav-links">
             <li><Link to="/">Home</Link></li>
+            <li><Link to="/about">About</Link></li>
             {!isAuthenticated ? (
               <>
                 <li><Link to="/login">Login</Link></li>

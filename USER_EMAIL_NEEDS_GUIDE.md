@@ -1,8 +1,14 @@
 # 📧 User Email & Needs Management System
 
+**Created by: Venu** ✨
+**Date: November 2025**
+**Developer: Venu**
+
 ## Overview
 
 A comprehensive system to store user emails and maintain their preferences, needs, and requests. This system allows users to manage their email preferences and submit various types of needs/requests.
+
+**This system was designed and developed by Venu to provide a complete email and needs management solution.**
 
 ---
 
@@ -535,16 +541,27 @@ Add links to email preferences and needs manager in the navbar.
 ## ✅ Status
 
 **System Status**: ✅ READY
-**Database Models**: ✅ CREATED
-**API Endpoints**: ✅ IMPLEMENTED
-**Frontend Components**: ✅ CREATED
-**Documentation**: ✅ COMPLETE
+**Database Models**: ✅ CREATED BY VENU
+**API Endpoints**: ✅ IMPLEMENTED BY VENU
+**Frontend Components**: ✅ CREATED BY VENU
+**Documentation**: ✅ COMPLETE BY VENU
+
+---
+
+## 👨‍💻 Developer Information
+
+**Developer Name**: Venu
+**System**: User Email & Needs Management System
+**Created**: November 2025
+**Status**: Production Ready
 
 ---
 
 ## 🎉 Ready to Use!
 
 The User Email & Needs Management System is fully implemented and ready for integration into your application.
+
+**This complete system was created by Venu with all features, documentation, and components.**
 
 **Start using it:**
 1. Seed the database with users

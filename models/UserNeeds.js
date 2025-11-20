@@ -1,3 +1,10 @@
+/**
+ * UserNeeds Model
+ * Created by: Venu
+ * Purpose: Store and manage user needs, requests, and support tickets
+ * Date: November 2025
+ */
+
 const mongoose = require('mongoose');
 
 const userNeedsSchema = new mongoose.Schema({

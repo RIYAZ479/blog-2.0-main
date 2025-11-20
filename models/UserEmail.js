@@ -1,3 +1,10 @@
+/**
+ * UserEmail Model
+ * Created by: Venu
+ * Purpose: Store and manage user email preferences and needs
+ * Date: November 2025
+ */
+
 const mongoose = require('mongoose');
 
 const userEmailSchema = new mongoose.Schema({
