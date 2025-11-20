@@ -76,6 +76,10 @@ function Login({ onLogin }) {
         </form>
         <div className="form-footer">
           Don't have an account? <Link to="/register">Register here</Link>
+          <br />
+          <Link to="/forgot-password" style={{ marginTop: '8px', display: 'block', fontSize: '14px' }}>
+            Forgot password?
+          </Link>
         </div>
       </div>
     </main>
