@@ -18,6 +18,25 @@ function Register({ onLogin }) {
     setError('');
     setLoading(true);
 
+    // Validation
+    if (formData.username.length < 3) {
+      setError('Username must be at least 3 characters');
+      setLoading(false);
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError('Password must be at least 6 characters');
+      setLoading(false);
+      return;
+    }
+
+    if (!formData.email.includes('@')) {
+      setError('Please enter a valid email');
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await API.post('/auth/register', formData);
       onLogin(response.data.token, response.data.user);
@@ -36,12 +55,13 @@ function Register({ onLogin }) {
         {error && <div className="error-message">{error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Username</label>
+            <label>Username (min 3 characters)</label>
             <input
               type="text"
               name="username"
               value={formData.username}
               onChange={handleChange}
+              placeholder="Enter username"
               required
             />
           </div>
@@ -52,16 +72,18 @@ function Register({ onLogin }) {
               name="email"
               value={formData.email}
               onChange={handleChange}
+              placeholder="Enter email"
               required
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label>Password (min 6 characters)</label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
+              placeholder="Enter password"
               required
             />
           </div>

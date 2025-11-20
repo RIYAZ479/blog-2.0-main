@@ -18,6 +18,19 @@ function Login({ onLogin }) {
     setError('');
     setLoading(true);
 
+    // Validation
+    if (!formData.email.includes('@')) {
+      setError('Please enter a valid email');
+      setLoading(false);
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError('Password must be at least 6 characters');
+      setLoading(false);
+      return;
+    }
+
     try {
       const response = await API.post('/auth/login', formData);
       onLogin(response.data.token, response.data.user);
@@ -42,16 +55,18 @@ function Login({ onLogin }) {
               name="email"
               value={formData.email}
               onChange={handleChange}
+              placeholder="Enter your email"
               required
             />
           </div>
           <div className="form-group">
-            <label>Password</label>
+            <label>Password (min 6 characters)</label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
+              placeholder="Enter your password"
               required
             />
           </div>
