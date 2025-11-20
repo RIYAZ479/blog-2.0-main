@@ -141,3 +141,15 @@
   margin-bottom: 16px;
   border: 1px solid rgba(231, 76, 60, 0.3);
 }
+
+.success-message {
+  background-color: rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  word-break: break-all;
+  font-family: monospace;
+  font-size: 12px;
+}

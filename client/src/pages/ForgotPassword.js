@@ -28,7 +28,10 @@ function ForgotPassword() {
 
     try {
       const response = await API.post('/auth/forgot-password', { email });
-      setSuccess('Reset token sent! Check the console or use the token below.');
+      console.log('🔐 PASSWORD RESET TOKEN:', response.data.resetToken);
+      console.log('📧 Email:', email);
+      console.log('⏰ Token expires in 1 hour');
+      setSuccess(`✅ Reset token sent! Token: ${response.data.resetToken}`);
       setResetToken(response.data.resetToken);
       setStep(2);
     } catch (err) {
