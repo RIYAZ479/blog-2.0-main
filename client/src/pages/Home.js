@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import API from '../api/axios';
 import Sidebar from '../components/Sidebar';
 import './Home.css';
@@ -98,17 +99,19 @@ function Home() {
           ) : (
             posts.map(post => (
               <article key={post._id} className="post-card">
-                <div className="post-header">
-                  <div className="post-avatar">{post.author.charAt(0).toUpperCase()}</div>
-                  <div className="post-author-info">
-                    <div className="post-author-name">{post.author}</div>
-                    <div className="post-time">{new Date(post.createdAt).toLocaleDateString()}</div>
+                <Link to={`/post/${post._id}`} className="post-link">
+                  <div className="post-header">
+                    <div className="post-avatar">{post.author.charAt(0).toUpperCase()}</div>
+                    <div className="post-author-info">
+                      <div className="post-author-name">{post.author}</div>
+                      <div className="post-time">{new Date(post.createdAt).toLocaleDateString()}</div>
+                    </div>
                   </div>
-                </div>
-                <div className="post-content">
-                  <h3>{post.title}</h3>
-                  <p className="post-excerpt">{post.content.substring(0, 150)}...</p>
-                </div>
+                  <div className="post-content">
+                    <h3>{post.title}</h3>
+                    <p className="post-excerpt">{post.content.substring(0, 150)}...</p>
+                  </div>
+                </Link>
                 <div className="post-footer">
                   <div 
                     className={`post-action ${likedPosts[post._id] ? 'liked' : ''}`}
@@ -116,9 +119,9 @@ function Home() {
                   >
                     ❤️ Like ({post.likes?.length || 0})
                   </div>
-                  <div className="post-action">
+                  <Link to={`/post/${post._id}`} className="post-action">
                     💬 Comment ({post.comments?.length || 0})
-                  </div>
+                  </Link>
                   <div 
                     className="post-action"
                     onClick={() => handleShare(post._id)}

@@ -315,3 +315,26 @@
   color: #b0b0b0;
   font-size: 18px;
 }
+
+
+.post-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.post-link:hover {
+  transform: translateY(-2px);
+}
+
+.post-link h3 {
+  color: #00d4ff;
+  transition: all 0.3s ease;
+}
+
+.post-link:hover h3 {
+  color: #8a2be2;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}

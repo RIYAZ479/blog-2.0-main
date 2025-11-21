@@ -1,0 +1,227 @@
+.post-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0033 50%, #0a0e27 100%);
+  min-height: 100vh;
+}
+
+.back-btn {
+  background: rgba(138, 43, 226, 0.2);
+  color: #00d4ff;
+  border: 1px solid rgba(138, 43, 226, 0.3);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(138, 43, 226, 0.3);
+  transform: translateX(-5px);
+}
+
+.post-detail {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(138, 43, 226, 0.35);
+}
+
+.post-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.post-avatar {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #00d4ff, #8a2be2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.post-author-info {
+  flex: 1;
+}
+
+.post-author-info h4 {
+  color: #00d4ff;
+  font-size: 18px;
+  margin: 0 0 5px 0;
+}
+
+.post-author-info p {
+  color: #808080;
+  font-size: 13px;
+  margin: 0;
+}
+
+.btn-delete {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  background: rgba(255, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+
+.post-detail-content {
+  margin-bottom: 30px;
+}
+
+.post-detail-content h1 {
+  color: #00d4ff;
+  font-size: 32px;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+}
+
+.post-body {
+  color: #d8d8d8;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.post-detail-stats {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(138, 43, 226, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat span {
+  color: #d8d8d8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.post-detail-actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.action-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #00d4ff, #8a2be2);
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+}
+
+.action-btn.liked {
+  background: linear-gradient(135deg, #ff6b6b, #ff0000);
+}
+
+.comments-wrapper {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 2px solid rgba(138, 43, 226, 0.2);
+}
+
+.post-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0033 50%, #0a0e27 100%);
+  color: #d8d8d8;
+}
+
+.post-not-found h2 {
+  color: #00d4ff;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.post-not-found button {
+  background: linear-gradient(135deg, #00d4ff, #8a2be2);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.post-not-found button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0033 50%, #0a0e27 100%);
+  color: #00d4ff;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .post-detail {
+    padding: 20px;
+  }
+
+  .post-detail-content h1 {
+    font-size: 24px;
+  }
+
+  .post-detail-stats {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .post-detail-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+}

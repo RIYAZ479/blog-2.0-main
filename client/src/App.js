@@ -8,6 +8,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import CreatePost from './pages/CreatePost';
 import About from './pages/About';
+import PostDetail from './pages/PostDetail';
 import './App.css';
 
 function App() {
@@ -42,6 +43,7 @@ function App() {
       <Navbar isAuthenticated={isAuthenticated} user={user} onLogout={handleLogout} />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/post/:postId" element={<PostDetail />} />
         <Route path="/register" element={<Register onLogin={handleLogin} />} />
         <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
