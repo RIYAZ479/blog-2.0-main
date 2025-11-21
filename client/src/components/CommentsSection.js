@@ -14,6 +14,8 @@ function CommentsSection({ postId, isAuthenticated, user }) {
   const [loading, setLoading] = useState(true);
   const [newComment, setNewComment] = useState('');
   const [message, setMessage] = useState('');
+  const [editingCommentId, setEditingCommentId] = useState(null);
+  const [editText, setEditText] = useState('');
 
   useEffect(() => {
     fetchComments();
@@ -71,6 +73,37 @@ function CommentsSection({ postId, isAuthenticated, user }) {
         console.error('Error:', error);
       }
     }
+  };
+
+  const handleEditComment = (comment) => {
+    setEditingCommentId(comment._id);
+    setEditText(comment.text);
+  };
+
+  const handleSaveEdit = async (commentId) => {
+    if (!editText.trim()) {
+      setMessage('❌ Comment cannot be empty');
+      return;
+    }
+
+    try {
+      await API.put(`/comments/${commentId}`, {
+        text: editText
+      });
+      setMessage('✅ Comment updated!');
+      setEditingCommentId(null);
+      setEditText('');
+      setTimeout(() => setMessage(''), 3000);
+      fetchComments();
+    } catch (error) {
+      setMessage('❌ Error updating comment');
+      console.error('Error:', error);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingCommentId(null);
+    setEditText('');
   };
 
   const handleLikeComment = async (commentId) => {
@@ -141,21 +174,61 @@ function CommentsSection({ postId, isAuthenticated, user }) {
                   <span className="time">{getTimeAgo(comment.createdAt)}</span>
                 </div>
                 {isAuthenticated && user && user.username === comment.author && (
-                  <button
-                    onClick={() => handleDeleteComment(comment._id)}
-                    className="btn-delete"
-                  >
-                    🗑️
-                  </button>
+                  <div className="comment-actions-header">
+                    <button
+                      onClick={() => handleEditComment(comment)}
+                      className="btn-edit"
+                      title="Edit comment"
+                    >
+                      ✏️
+                    </button>
+                    <button
+                      onClick={() => handleDeleteComment(comment._id)}
+                      className="btn-delete"
+                      title="Delete comment"
+                    >
+                      🗑️
+                    </button>
+                  </div>
                 )}
               </div>
 
-              <p className="comment-text">{comment.text}</p>
+              {editingCommentId === comment._id ? (
+                <div className="edit-form">
+                  <textarea
+                    value={editText}
+                    onChange={(e) => setEditText(e.target.value)}
+                    maxLength="5000"
+                    rows="3"
+                  />
+                  <div className="edit-actions">
+                    <span className="char-count">{editText.length}/5000</span>
+                    <div className="buttons">
+                      <button
+                        onClick={() => handleSaveEdit(comment._id)}
+                        className="btn-save"
+                      >
+                        💾 Save
+                      </button>
+                      <button
+                        onClick={handleCancelEdit}
+                        className="btn-cancel"
+                      >
+                        ❌ Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="comment-text">{comment.text}</p>
 
-              {comment.isEdited && (
-                <span className="edited-label">
-                  (edited {getTimeAgo(comment.editedAt)})
-                </span>
+                  {comment.isEdited && (
+                    <span className="edited-label">
+                      (edited {getTimeAgo(comment.editedAt)})
+                    </span>
+                  )}
+                </>
               )}
 
               <div className="comment-actions">
